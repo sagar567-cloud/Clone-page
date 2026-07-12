@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesForce UI</title>
+   <link
+   href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+   rel="stylesheet"
+   />
+  <link rel="stylesheet" href="clone.css">
+</head>
+    <body>
+          <div id="main">
+            <div id="header">
+              <div id="logo"></div>
+                <img src="https://a.sfdcstatic.com/shared/images/c360-nav/salesforce-with-type-logo.svg" width=80px>
+                <div class="texts"><p>Products</p></div>
+                <div class="texts"><p>Industries</p></div>
+                <div class="texts"><p>Customers</p></div>
+                <div class="texts"><p>Learning</p></div>
+                <div class="texts"><p>Support</p></div>
+                <div class="texts" style="display: flex;">
+                  <p>More</p>
+                  <p>IC</p>
+                </div>
+                <div id="contactDetails">
+                  <p style="text-align: center;"><u>Contact Us</u></p>
+                  <p>0000-000-0000</p>
+                </div>
+                <div class="icon"><i class="ri-search-line"></i></div>
+                <div class="icon"><i class="ri-global-line"></i></div>
+                <div id="login"><i class="ri-user-fill"></i><p>Login</p></div>
+                <div id="try"><p>Try for free</p></div>
+                
+
+                </div>
+                <div id="fakeheader"></div>
+                <div id="page1">
+                  <div id="strip"><p>JUST ANNOUNCED:See why Gartber recognised Salesforce as Leader in Customer Data Platforms.<u>Read the report</u></p></div>
+                  <div id="content">
+                    <div id="box1">
+                      <div id="heading">
+                        <h1>Try Salesforce Starter Suite for free.</h1>
+                      </div>
+                      <div id="para">
+                        <p>Unite marketing, sales, and service in a single app. Try Salesforce Starter Suite today. There's nothing to install. No credit card required.</p>
+                      </div>
+                      <div id="button">
+                        <div id="bttn1"><p>Start Free Trial</p></div>
+                        <div id="bttn2"><p>Watch demo</p></div>
+                      </div>
+                    </div>
+                    <div id="box2">
+                      <div class="media-frame">
+                        <div class="inner-card" data-video="https://play.vidyard.com/rc1bkhdQ21h6YBveeGxPZx?disable_popouts=1&type=inline&hidden_controls=0&hide_playlist=0&hide_html5_playlist=0&viral_sharing=0&name_overlay=0&autoplay=0&preload=metadata&v=4.3.15">
+                          <div class="play-overlay"><i class="ri-play-line"></i></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="learn-heading">Learn what Salesforce products can do for you.</div>
+                </div>
+                <div id="page2"></div>
+          </div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      document.querySelectorAll('.inner-card').forEach(function(card){
+        var overlay = card.querySelector('.play-overlay');
+        if(!overlay) return;
+        overlay.addEventListener('click', function(){
+          var videoUrl = card.getAttribute('data-video');
+          if(!videoUrl) return;
+          var iframe = document.createElement('iframe');
+          iframe.src = videoUrl;
+          iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+          iframe.setAttribute('allowfullscreen', '');
+          iframe.style.width = '100%';
+          iframe.style.height = '100%';
+          iframe.style.border = '0';
+          // replace content with iframe
+          card.innerHTML = '';
+          card.appendChild(iframe);
+        });
+      });
+    });
+    </script>
+  </body>
+</html>
